@@ -3,27 +3,234 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Yvan's personal website — a first step toward sharing a journey in psychology.">
-  <title>Yvan | Personal Website</title>
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="Yvan's personal website — psychology, curiosity, and an evolving professional journey.">
+  <title>Yvan — Personal Website</title>
   <style>
-    :root{color-scheme:light;--paper:#f7f7f0;--ink:#1d312d;--muted:#54675d;--accent:#476d58}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;min-height:100svh;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:clamp(24px,7vw,96px)}
-    main{width:min(100%,840px);border-top:1px solid #b8c2b5;padding-top:32px}
-    .status{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;letter-spacing:.04em}
-    .dot{width:10px;height:10px;background:#507956;border-radius:50%;box-shadow:0 0 0 5px #e3eade}
-    h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em;font-size:clamp(3rem,8vw,6.5rem);line-height:1.04;margin:56px 0 24px}
-    h1 .tagline{display:block;font-size:.47em;line-height:1.18;letter-spacing:-.025em;margin-top:18px}
-    p{font-size:clamp(1.05rem,2.2vw,1.35rem);line-height:1.7;color:var(--muted);max-width:520px;margin:0}
-    footer{border-top:1px solid #d0d6ca;margin-top:64px;padding-top:20px;color:var(--muted);font-size:.8rem}
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ed;
+      --white: #fdfcf8;
+      --ink: #23392f;
+      --muted: #526459;
+      --green: #2a4739;
+      --sage: #dce5d7;
+      --rust: #a04932;
+      --line: #cdd3c7;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --gutter: clamp(22px, 5vw, 72px);
+      --nav-height: 76px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 22px); }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { width: min(100%, 1280px); padding-inline: var(--gutter); margin-inline: auto; }
+    .skip { position: fixed; z-index: 20; top: 8px; left: 8px; padding: 12px 16px; color: white; background: var(--green); transform: translateY(-150%); }
+    .skip:focus { transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
+    .site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: var(--nav-height); gap: 24px; }
+    .wordmark { text-decoration: none; font: italic 400 32px/1 var(--serif); letter-spacing: -.07em; white-space: nowrap; }
+    .wordmark span { color: var(--rust); }
+    .nav-links { display: flex; align-items: center; gap: clamp(20px, 3.5vw, 46px); margin: 0; padding: 0; list-style: none; }
+    .nav-links a { display: block; position: relative; padding: 10px 0; text-decoration: none; color: var(--muted); white-space: nowrap; font-size: .89rem; font-weight: 500; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; bottom: 3px; background: var(--rust); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+    .nav-links a:hover, .nav-links a[aria-current="location"] { color: var(--ink); }
+    .nav-links a:hover::after, .nav-links a[aria-current="location"]::after { transform: scaleX(1); }
+    .hero { padding-block: clamp(68px, 10vw, 142px) clamp(60px, 8vw, 112px); }
+    .hero-kicker { color: var(--rust); font-size: .77rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; margin: 0 0 25px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font: 400 clamp(3.6rem, 8.7vw, 8.2rem)/.98 var(--serif); letter-spacing: -.075em; margin: 0 0 clamp(32px, 5vw, 60px); }
+    h1 .tagline { display: block; font-size: .48em; line-height: 1.14; letter-spacing: -.045em; margin-top: 20px; max-width: 1000px; }
+    h1 em { font-weight: 400; color: var(--rust); }
+    .hero-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 355px); gap: 28px; align-items: end; }
+    .hero-bottom p { margin: 0; max-width: 520px; color: var(--muted); font-size: clamp(1.05rem, 1.55vw, 1.25rem); line-height: 1.7; }
+    .hero-link { display: inline-flex; width: fit-content; align-items: center; gap: 14px; justify-self: end; text-decoration: none; font-size: .92rem; font-weight: 600; }
+    .arrow { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; font-size: 1.2rem; font-weight: 400; transition: background .2s, color .2s, border-color .2s; }
+    a:hover .arrow { color: var(--white); background: var(--green); border-color: var(--green); }
+    section { scroll-margin-top: 18px; }
+    .section-inner { padding-block: clamp(64px, 8vw, 108px); }
+    .eyebrow { display: block; margin: 0 0 17px; color: var(--rust); font-size: .76rem; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; }
+    h2 { font: 400 clamp(2.75rem, 5.2vw, 5rem)/1.02 var(--serif); letter-spacing: -.06em; margin-bottom: 28px; }
+    .body-copy { font-size: clamp(1rem, 1.45vw, 1.15rem); color: var(--muted); line-height: 1.82; max-width: 620px; }
+    .body-copy p:last-child { margin-bottom: 0; }
+    .about { background: var(--white); border-block: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .72fr); align-items: center; gap: clamp(38px, 7vw, 105px); }
+    .portrait { margin: 0; padding: 12px; background: var(--sage); border: 1px solid #c7d2c3; }
+    .portrait-photo, .portrait-placeholder { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+    .portrait-placeholder { background: #d1dece; display: flex; align-items: center; justify-content: center; border: 1px solid #aebcac; position: relative; }
+    .portrait-placeholder::before, .portrait-placeholder::after { content: ""; position: absolute; width: 28px; height: 28px; border-color: #819781; border-style: solid; }
+    .portrait-placeholder::before { top: 16px; left: 16px; border-width: 1px 0 0 1px; }
+    .portrait-placeholder::after { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
+    .portrait-placeholder span { text-align: center; font: italic 400 23px/1.3 var(--serif); color: #435a46; padding: 24px; }
+    .path-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(24px, 6vw, 84px); }
+    .path-intro h2 { margin-bottom: 18px; }
+    .path-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+    .path-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 15px; padding-block: 23px; border-bottom: 1px solid var(--line); }
+    .path-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rust); margin-top: 10px; }
+    .path-list h3, .project-copy h3 { margin-bottom: 8px; font: 400 1.55rem/1.2 var(--serif); letter-spacing: -.025em; }
+    .path-list p { margin: 0; color: var(--muted); line-height: 1.65; font-size: .98rem; }
+    .interests { background: var(--green); color: var(--white); }
+    .interests .eyebrow { color: #e3bc9e; }
+    .interests .body-copy { color: #d4ded3; }
+    .interests .body-copy p { margin-bottom: 0; }
+    .interests-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 46px; border-top: 1px solid #6a8172; }
+    .interest { padding: 24px 26px 8px 0; }
+    .interest + .interest { border-left: 1px solid #6a8172; padding-left: 26px; }
+    .interest h3 { margin-bottom: 12px; font: 400 clamp(1.4rem, 2.2vw, 1.8rem)/1.19 var(--serif); letter-spacing: -.025em; }
+    .interest p { color: #d4ded3; font-size: .98rem; line-height: 1.68; margin-bottom: 0; }
+    .projects { background: var(--white); }
+    .projects-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(26px, 6vw, 86px); align-items: center; }
+    .project-copy { border-left: 1px solid var(--line); padding: 16px 0 16px 28px; }
+    .project-copy p { color: var(--muted); line-height: 1.7; margin-bottom: 0; }
+    .site-footer { border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; gap: 20px; align-items: center; justify-content: space-between; padding-block: 27px; }
+    .footer-inner p { color: var(--muted); font-size: .86rem; margin: 0; }
+    .back-top { font-size: .86rem; font-weight: 550; text-decoration: none; white-space: nowrap; }
+    .back-top:hover { color: var(--rust); }
+    @media (max-width: 760px) {
+      :root { --nav-height: 104px; }
+      .nav { flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; padding-block: 13px 8px; }
+      .wordmark { font-size: 29px; }
+      .nav-links { gap: clamp(15px, 4.5vw, 30px); width: 100%; }
+      .nav-links a { font-size: .84rem; }
+      .hero { padding-block: 48px 54px; }
+      .hero-kicker { margin-bottom: 20px; }
+      .hero-break { display: none; }
+      h1 { font-size: clamp(3.1rem, 12vw, 5.7rem); margin-bottom: 29px; }
+      h1 .tagline { font-size: .56em; margin-top: 16px; }
+      .hero-bottom, .about-grid, .path-grid, .projects-grid { grid-template-columns: 1fr; }
+      .hero-link { justify-self: start; }
+      .about-grid { gap: 32px; }
+      .portrait { width: min(100%, 420px); }
+      .path-grid { gap: 29px; }
+      .interests-grid { grid-template-columns: 1fr; margin-top: 30px; }
+      .interest, .interest + .interest { border-left: none; padding: 20px 0; border-bottom: 1px solid #6a8172; }
+      .project-copy { padding-left: 19px; }
+    }
+    @media (max-width: 360px) {
+      :root { --gutter: 18px; }
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: .8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
   </style>
 </head>
-<body>
-  <main>
-    <div class="status"><span class="dot" aria-hidden="true"></span>Website test page</div>
-    <h1>Hello, I'm Yvan, <span class="tagline">- not the psychologist you asked for, but the psychologist you need</span></h1>
-    <p>Welcome to my personal website. A space for psychology, curiosity, and my evolving professional journey.</p>
-    <footer>If you can see this page online, the website is serving correctly.</footer>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="Yvan — home">yvan<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About me</a></li>
+        <li><a href="#path">My path</a></li>
+        <li><a href="#interests">Interests</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="hero wrap">
+      <p class="hero-kicker">Psychology &amp; curiosity</p>
+      <h1>hello, i’m yvan,<span class="tagline">– not the psychologist you asked for,<br class="hero-break"> but the psychologist <em>you need.</em></span></h1>
+      <div class="hero-bottom">
+        <p>A personal space for psychology, the questions that fascinate me, and my evolving professional journey.</p>
+        <a class="hero-link" href="#about">Get to know me <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap section-inner about-grid">
+        <div>
+          <h2 id="about-title">A little about me.</h2>
+          <!-- Replace the introductory paragraphs below with your biography. -->
+          <div class="body-copy">
+            <p>I'm Yvan. This is my small corner of the internet, where I can share who I am, what I’m learning, and what I’m curious about.</p>
+            <p>Psychology is at the heart of this journey. I'm drawn to understanding people and making sense of the ways we think, feel, and experience the world.</p>
+          </div>
+        </div>
+        <figure class="portrait">
+          <!-- When your photo is ready, replace the following div with:
+               <img class="portrait-photo" src="portrait.jpg" alt="Portrait of Yvan"> -->
+          <div class="portrait-placeholder"><span>My portrait,<br>coming soon.</span></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="path" aria-labelledby="path-title">
+      <div class="wrap section-inner path-grid">
+        <div class="path-intro">
+          <h2 id="path-title">My path so far.</h2>
+          <div class="body-copy"><p>Education, experiences, and the steps along the way.</p></div>
+        </div>
+        <!-- Replace these short entries with real milestones and dates. -->
+        <ol class="path-list">
+          <li><span class="path-dot" aria-hidden="true"></span><div><h3>Education</h3><p>My academic background and studies in psychology.</p></div></li>
+          <li><span class="path-dot" aria-hidden="true"></span><div><h3>Experience</h3><p>Professional and personal experiences that have shaped my approach.</p></div></li>
+          <li><span class="path-dot" aria-hidden="true"></span><div><h3>Looking ahead</h3><p>The directions I want to explore and what I hope to build next.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="interests" id="interests" aria-labelledby="interests-title">
+      <div class="wrap section-inner">
+        <h2 id="interests-title">What interests me.</h2>
+        <div class="body-copy"><p>A collection of the subjects I want to understand better, both within psychology and beyond it.</p></div>
+        <!-- These are editable topic spaces, ready for your own specific interests. -->
+        <div class="interests-grid">
+          <div class="interest"><h3>Psychology</h3><p>The questions, theories, and ideas that draw me to this field.</p></div>
+          <div class="interest"><h3>Ideas &amp; learning</h3><p>Books, research, and perspectives worth thinking about.</p></div>
+          <div class="interest"><h3>Beyond psychology</h3><p>The other interests and experiences that make me who I am.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap section-inner projects-grid">
+        <div><h2 id="projects-title">Things I’m working on.</h2></div>
+        <div class="project-copy">
+          <h3>Projects, writing &amp; research</h3>
+          <p>A space for the work I’m developing, ideas I’m putting into practice, and things I’ll be able to share along the way.</p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© Yvan</p>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Highlight the section closest to the top of the current viewport.
+    const links = Array.from(document.querySelectorAll('.nav-links a'));
+    const header = document.querySelector('.site-header');
+    const sections = links.map(link => document.querySelector(link.getAttribute('href')));
+    function updateNav() {
+      const threshold = header.getBoundingClientRect().height + 85;
+      let current = -1;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= threshold) current = index;
+      });
+      if (location.hash === "#projects" && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
+      links.forEach((link, index) => {
+        if (index === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav);
+    window.addEventListener('hashchange', updateNav);
+    window.addEventListener('load', updateNav);
+    updateNav();
+  </script>
 </body>
 </html>
